@@ -1,0 +1,44 @@
+{
+  "name": "@s-mailer/sdk",
+  "version": "0.0.1",
+  "description": "Node.js SDK for the S-Mailer API — send messages, manage webhooks, and more",
+  "license": "MIT",
+  "author": "Smartek",
+  "homepage": "https://mailer.smartek.co.mz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s-mailer/sdk-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/s-mailer/sdk-node/issues"
+  },
+  "keywords": ["s-mailer", "sms", "email", "whatsapp", "messaging", "sdk", "api"],
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
