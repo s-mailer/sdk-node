@@ -2,7 +2,7 @@
 
 Node.js / TypeScript SDK for the [S-Mailer](https://mailer.smartek.co.mz) API — send messages across SMS, email, WhatsApp and more, list sent/received messages, check your balance, and verify webhooks.
 
-> **Status: early scaffold.** The package structure, types, error classes, webhook verification, and CI are in place; the HTTP resource methods are being implemented. APIs may change before `1.0.0`.
+> **Status: pre-1.0.** All resource methods are implemented; the API may still change before `1.0.0`.
 
 ## Requirements
 
@@ -26,6 +26,20 @@ const mailer = new SMailer({
   clientSecret: 'your-api-secret',
 });
 ```
+
+### Configuration
+
+```ts
+const mailer = new SMailer({
+  clientId: 'CLT-XXXXXXXX',
+  clientSecret: 'your-api-secret',
+  baseUrl: 'https://api.mailer.smartek.co.mz', // override the API host
+  timeout: 30000,                              // per-request timeout in ms (default 30000)
+  maxRetries: 2,                               // retry 429/5xx/network (default 2)
+});
+```
+
+Retries use an exponential backoff and honour a `Retry-After` header on `429`.
 
 ## Usage
 

@@ -58,6 +58,113 @@ export interface ListInboundQuery {
   offset?: number;
 }
 
+export interface OutboundMessageSummary {
+  id: string;
+  external_id: string;
+  channel: string;
+  sender: string | null;
+  status: string;
+  cost_tokens: number | null;
+  campaign_id: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InboundMessageSummary {
+  id: string;
+  sender: string;
+  recipient: string;
+  message_type: string;
+  content: string | null;
+  media_url: string | null;
+  provider: string | null;
+  processed: boolean;
+  payment_required: boolean;
+  created_at: string;
+}
+
+export interface RecipientDelivery {
+  id: string;
+  recipient_value: string;
+  status: string;
+  cost_tokens: number | null;
+  sent_at: string | null;
+  delivered_at: string | null;
+  failed_at: string | null;
+  created_at: string;
+}
+
+/** A single message fetched by id — outbound or inbound (see `direction`). */
+export interface MessageDetail {
+  id: string;
+  direction: string;
+  status: string | null;
+  channel: string | null;
+  provider_codename: string | null;
+  sender: string | null;
+  recipient: string | null;
+  external_id: string | null;
+  content: string | null;
+  is_template: boolean | null;
+  message_type: string | null;
+  media_url: string | null;
+  cost_tokens: number | null;
+  campaign_id: string | null;
+  payment_required: boolean | null;
+  processed: boolean | null;
+  recipients: RecipientDelivery[];
+  metadata: unknown;
+  created_at: string;
+  updated_at: string | null;
+}
+
+export interface ListOutboundResult {
+  messages: OutboundMessageSummary[];
+  pagination: Pagination;
+}
+
+export interface ListInboundResult {
+  messages: InboundMessageSummary[];
+  pagination: Pagination;
+}
+
+export interface RetriggerResult {
+  id: string;
+  success: boolean;
+  charged: number;
+  delivered_to: number;
+  payment_required: boolean;
+  token_balance: number;
+}
+
+export interface DeleteResult {
+  id: string;
+  direction: string;
+  deleted: boolean;
+}
+
+export interface ChannelSender {
+  codename: string;
+  sender_value: string;
+  display_name: string;
+  is_public: boolean;
+}
+
+export interface ChannelProvider {
+  codename: string;
+  name: string;
+  description: string;
+  cost_tokens: number;
+  senders: ChannelSender[];
+}
+
+export interface ChannelInfo {
+  code: string;
+  name: string;
+  description: string;
+  providers: ChannelProvider[];
+}
+
 export interface ClientProfile {
   client_id: string;
   is_active: boolean;
