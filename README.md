@@ -57,7 +57,7 @@ const res = await mailer.messages.send({
   // campaignId: 'promo-2026',
   // webhookUrl: 'https://your-app.com/webhooks/status',
 });
-// res.message_id, res.total_cost_tokens, ...
+// res.message_id, res.total_outbound_cost_tokens, ...
 ```
 
 ### List and fetch messages

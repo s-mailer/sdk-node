@@ -36,7 +36,7 @@ export interface SendResult {
   status: string;
   sender: string | null;
   recipients_count: number;
-  total_cost_tokens: number;
+  total_outbound_cost_tokens: number;
   created_at: string;
 }
 
@@ -64,7 +64,7 @@ export interface OutboundMessageSummary {
   channel: string;
   sender: string | null;
   status: string;
-  cost_tokens: number | null;
+  outbound_cost_tokens: number | null;
   campaign_id: string | null;
   created_at: string;
   updated_at: string;
@@ -87,7 +87,7 @@ export interface RecipientDelivery {
   id: string;
   recipient_value: string;
   status: string;
-  cost_tokens: number | null;
+  outbound_cost_tokens: number | null;
   sent_at: string | null;
   delivered_at: string | null;
   failed_at: string | null;
@@ -108,7 +108,7 @@ export interface MessageDetail {
   is_template: boolean | null;
   message_type: string | null;
   media_url: string | null;
-  cost_tokens: number | null;
+  outbound_cost_tokens: number | null;
   campaign_id: string | null;
   payment_required: boolean | null;
   processed: boolean | null;
@@ -154,7 +154,7 @@ export interface ChannelProvider {
   codename: string;
   name: string;
   description: string;
-  cost_tokens: number;
+  outbound_cost_tokens: number;
   senders: ChannelSender[];
 }
 
@@ -227,7 +227,7 @@ export interface WhatsappSendResult {
   status: string;
   sender: string;
   provider_message_id: string;
-  cost_tokens: number;
+  outbound_cost_tokens: number;
 }
 
 export interface WhatsappReactionResult {
