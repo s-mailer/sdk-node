@@ -198,3 +198,34 @@ export interface StatusEvent {
 }
 
 export type WebhookEvent = InboundEvent | StatusEvent;
+
+// ── WhatsApp advanced (media, buttons, reactions) ───────────────────────────
+
+export type WhatsappMediaKind = 'image' | 'video' | 'audio' | 'document';
+
+export interface WhatsappMediaSpec {
+  kind: WhatsappMediaKind;
+  url: string;
+  filename?: string;
+  mimeType?: string;
+}
+
+export interface WhatsappButton {
+  id: string;
+  title: string;
+}
+
+export interface WhatsappSendResult {
+  message_id: string;
+  external_id: string;
+  status: string;
+  sender: string;
+  provider_message_id: string;
+  cost_tokens: number;
+}
+
+export interface WhatsappReactionResult {
+  reacted: boolean;
+  message_id: string;
+  emoji: string;
+}

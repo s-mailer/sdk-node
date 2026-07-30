@@ -2,6 +2,7 @@ export { SMailer } from './client.js';
 export { Message } from './message.js';
 export { Balance } from './balance.js';
 export { Channel } from './channel.js';
+export { Whatsapp } from './whatsapp.js';
 export * as webhooks from './webhooks.js';
 export { SIGNATURE_HEADER } from './webhooks.js';
 

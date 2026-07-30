@@ -2,6 +2,7 @@ import type { SMailerOptions } from './types/index.js';
 import { Message } from './message.js';
 import { Balance } from './balance.js';
 import { Channel } from './channel.js';
+import { Whatsapp } from './whatsapp.js';
 import * as webhooks from './webhooks.js';
 import { SMailerError, errorFromResponse } from './errors/index.js';
 
@@ -35,6 +36,7 @@ export class SMailer {
   readonly messages: Message;
   readonly balance: Balance;
   readonly channels: Channel;
+  readonly whatsapp: Whatsapp;
   /** Webhook helpers (signature verification + parsing). */
   readonly webhooks = webhooks;
 
@@ -49,6 +51,7 @@ export class SMailer {
     this.messages = new Message(this);
     this.balance = new Balance(this);
     this.channels = new Channel(this);
+    this.whatsapp = new Whatsapp(this);
   }
 
   /** Headers attached to every authenticated request. */

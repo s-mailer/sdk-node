@@ -83,6 +83,30 @@ const profile = await mailer.balance.profile();  // includes webhook_signing_key
 const channels = await mailer.channels.list();   // public senders + your private ones (authenticated)
 ```
 
+### WhatsApp advanced (media, buttons, reactions)
+
+WhatsApp senders only. Text is billed at the outbound cost; media/buttons/reactions at the advanced cost.
+
+```ts
+const sender = 'whatsapp-co1-1a2b3c4d';
+const to = '+258841234567';
+
+await mailer.whatsapp.sendText(sender, to, 'Hello 👋');
+
+// Host media anywhere publicly reachable, then pass the URL.
+await mailer.whatsapp.sendMedia(sender, to,
+  { kind: 'image', url: 'https://cdn.example.com/promo.jpg', filename: 'promo.jpg' },
+  'Our new catalogue');
+
+const res = await mailer.whatsapp.sendButtons(sender, to, 'Confirm your appointment?', [
+  { id: 'yes', title: 'Yes' },
+  { id: 'no', title: 'No' },
+], 'S-Mailer');
+
+// React to a message (outbound or inbound); '' removes the reaction.
+await mailer.whatsapp.react(sender, res.message_id, '👍');
+```
+
 ## Webhooks
 
 S-Mailer signs every webhook it sends with `X-Mailer-Signature: hex(HMAC-SHA256(webhook_signing_key, raw_body))`. Your `webhook_signing_key` comes from `mailer.balance.profile()`. **Verify over the raw request body, before parsing it.**
