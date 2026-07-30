@@ -215,6 +215,12 @@ export interface WhatsappButton {
   title: string;
 }
 
+export interface WhatsappContactSpec {
+  name: string;
+  phone: string;
+  organization?: string;
+}
+
 export interface WhatsappSendResult {
   message_id: string;
   external_id: string;

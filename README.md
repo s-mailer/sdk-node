@@ -83,9 +83,9 @@ const profile = await mailer.balance.profile();  // includes webhook_signing_key
 const channels = await mailer.channels.list();   // public senders + your private ones (authenticated)
 ```
 
-### WhatsApp advanced (media, buttons, reactions)
+### WhatsApp advanced (media, buttons, location, contact, reactions)
 
-WhatsApp senders only. Text is billed at the outbound cost; media/buttons/reactions at the advanced cost.
+WhatsApp senders only. Text is billed at the outbound cost; media/buttons/location/contact/reactions at the advanced cost.
 
 ```ts
 const sender = 'whatsapp-co1-1a2b3c4d';
@@ -102,6 +102,13 @@ const res = await mailer.whatsapp.sendButtons(sender, to, 'Confirm your appointm
   { id: 'yes', title: 'Yes' },
   { id: 'no', title: 'No' },
 ], 'S-Mailer');
+
+// Location pin.
+await mailer.whatsapp.sendLocation(sender, to, -25.9655, 32.5832, 'Smartek HQ');
+
+// Contact card (phone is E.164; becomes the card's tap-to-chat number).
+await mailer.whatsapp.sendContact(sender, to,
+  { name: 'John Doe', phone: '+258841112222', organization: 'Acme Lda' });
 
 // React to a message (outbound or inbound); '' removes the reaction.
 await mailer.whatsapp.react(sender, res.message_id, '👍');
