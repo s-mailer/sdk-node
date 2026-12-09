@@ -6,7 +6,7 @@ import { Whatsapp } from './whatsapp.js';
 import * as webhooks from './webhooks.js';
 import { SMailerError, errorFromResponse } from './errors/index.js';
 
-const DEFAULT_BASE_URL = 'https://api.mailer.smartek.co.mz';
+const DEFAULT_BASE_URL = 'https://api.mailer.technology';
 const DEFAULT_TIMEOUT = 30_000;
 const DEFAULT_MAX_RETRIES = 2;
 

@@ -3,7 +3,7 @@
 export interface SMailerOptions {
   clientId: string;
   clientSecret: string;
-  /** Defaults to https://api.mailer.smartek.co.mz */
+  /** Defaults to https://api.mailer.technology */
   baseUrl?: string;
   /** Per-request timeout in ms (default 30000). */
   timeout?: number;
